@@ -230,6 +230,8 @@ def on_batch(state, batch):
         slots_free -= 1
 
     # Breadth tier: minimum-size round trips until the mint count is safe.
+    # At most one breadth buy per batch, so a quiet window spreads the
+    # minimum-size entries over time instead of spending them all at once.
     if len(bought_ever) < BREADTH_TARGET and slots_free > 0:
         for mint, c in coins.items():
             if mint in state.positions or mint in bought_ever or c.creator_sold:
